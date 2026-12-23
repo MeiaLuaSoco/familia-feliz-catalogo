@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automotive Electrical Manual — Família Feliz</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b1220;color:#eef6fd}
+header{padding:18px;background:linear-gradient(135deg,#0b1220,#12365e);border-bottom:3px solid #38bdf8}
+h1{margin:4px 0;font-size:30px}h2{color:#38bdf8}.sub{color:#c7dff2;max-width:900px}
+.wrap{max-width:1100px;margin:auto;padding:16px}.precos{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.preco{background:#12233d;border:1px solid #1e4e79;border-radius:12px;padding:12px 16px}.preco b{color:#ffb74d;font-size:20px}
+.riscado{text-decoration:line-through;color:#9cc8e8}.garantia{color:#7ee2a8;font-weight:700}
+input,select{padding:10px;border-radius:8px;border:1px solid #1e4e79;background:#0e1c30;color:#eef6fd;margin:4px}
+button{background:#075985;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
+button.lang{background:#12233d;border:1px solid #38bdf8}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#12233d;border:1px solid #1e4e79;border-radius:12px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:150px;object-fit:cover;display:block}.card div{padding:10px}.meta{color:#9cc8e8;font-size:13px}
+#detalhe{display:none;background:#0e1c30;border:1px solid #38bdf8;border-radius:14px;padding:16px;margin:16px 0}
+#detalhe img.foto{width:100%;max-height:420px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.caixa{background:#12233d;border-left:4px solid #38bdf8;padding:10px 12px;border-radius:8px;margin:8px 0}
+.seg{border-left-color:#e57373;background:#2a1518}.rot{color:#38bdf8;font-weight:800;font-size:13px;letter-spacing:.04em}
+.calc{background:#12233d;border:1px solid #1e4e79;border-radius:12px;padding:14px;margin:12px 0}
+.resultado{color:#7ee2a8;font-weight:800;margin-top:8px;white-space:pre-line}
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:50;overflow:hidden;touch-action:none}
+#lightbox img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:92vh;transform:translate(-50%,-50%)}
+#lbfechar{position:absolute;right:16px;top:16px;z-index:2;font-size:20px}
+.lock{position:relative}.lock .aviso{background:#2a1518;border:1px solid #e57373;border-radius:10px;padding:12px;margin-top:8px}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="meta">Família Feliz • FREE SAMPLE</div>
+<h1>Automotive Electrical Manual</h1><p class="sub">90 step-by-step items — battery, fuses and relays, lighting, starting and charging, sensors, sized accessories and diagnosis by measurement.</p>
+
+<div class="precos">
+<div class="preco">Ebook<br><b>US$ 19.90</b></div>
+<div class="preco">App<br><b>US$ 12.90</b></div>
+<div class="preco">Ebook + App (bundle)<br><b>US$ 24.90</b> <span class="riscado">was US$ 32.80</span></div>
+<div class="preco garantia">Unconditional 7-day guarantee</div>
+</div>
+<p class="sub"><b>Free sample:</b> 3 full items free, one per starting level</p><h2>What is in the full book</h2><ol><li>Fundamentals and safety — 10 items</li><li>Battery, cables and grounding — 10 items</li><li>Fuses, relays and the circuit path — 10 items</li><li>Exterior and interior lighting — 10 items</li><li>Starting and charging — 10 items</li><li>Ignition, injection and sensors — 10 items</li><li>Comfort and body electrics — 10 items</li><li>Accessories and new installs — 10 items</li><li>Advanced diagnosis and upkeep — 10 items</li></ol><button onclick="comprar()">Buy the full version</button>
+</div></header>
+<div class="wrap">
+<h2 id="h-catalogo">3 full items free, one per starting level</h2>
+<input id="busca" type="search" placeholder="Search by symptom: dim headlight, no crank, drain…" style="width:min(420px,90%)">
+<select id="fcap"></select><select id="fnivel"></select>
+<div id="detalhe"></div>
+<div class="grid" id="grade"></div>
+<h2>Calculators</h2>
+<div id="calculadoras"></div>
+<h2>Safety guide</h2>
+<div class="caixa seg">Negative off first and back last. Never upsize a fuse. Yellow connector is airbag and orange cable is high voltage: do not touch. On sensors and ECU, meter only; never feed a signal wire 12 V. The fan can start by itself when hot. Smoke, melting wire or strong smell: disconnect the negative and stop.</div>
+</div>
+<div id="lightbox"><button id="lbfechar">✕</button><img id="lbimg" alt=""></div>
+<script>
+const BUY_URL = "";
+const AMOSTRA = true;
+const DADOS = {"en": [{"id": "E005", "capitulo": 1, "capitulo_titulo": "Fundamentals and safety", "titulo": "Multimeter: measuring DC voltage without burning it", "nivel": 1, "dificuldade": "★", "nivel_rotulo": "★ Start here", "tempo_min": 20, "sintoma_ou_objetivo": "Measure battery voltage safely and read the number right.", "como_funciona": "On DC volts (V⎓), the red lead goes to positive and the black to negative or ground. The meter's very high resistance means it steals no current from the circuit.", "esquema": "[Battery +]—[Fuse]—[Switch]—[Load]—[Ground]", "ferramentas": ["LED test light", "combination wrenches", "digital multimeter"], "materiais": ["spare blade fuses", "crimp terminals"], "passo_a_passo": ["Turn the dial to V⎓ on a range above 12 V, for example 20 V.", "Black lead on the negative post, red on the positive, leads not touching.", "Read: about 12.6 V rested and charged; 13.8–14.4 V with engine running.", "Repeat between positive and a body bolt: nearly the same."], "conferir": ["Steady reading, the same at the post and on the body."], "cuidado_seguranca": "Yellow connector is airbag, orange cable is high voltage: do not touch.", "erro_comum": "Measuring on the current (A) range straight across the battery: a short.", "quando_nao_mexer": "Unstable display or absurd voltage: check leads, range and the meter's battery."}, {"id": "E033", "capitulo": 4, "capitulo_titulo": "Exterior and interior lighting", "titulo": "Turn signals and hazards: bulb, relay and switch", "nivel": 2, "dificuldade": "★★", "nivel_rotulo": "★★ Basics", "tempo_min": 30, "sintoma_ou_objetivo": "Use flash speed as a free diagnosis.", "como_funciona": "Fast flashing on one side means a blown bulb or an LED with too little load on that side. Hazards working but turn not, or the reverse, separates switch, relay and feed at once.", "esquema": "[Battery +]—[Fuse]—[Switch]—[Bulb]—[Ground]", "ferramentas": ["screwdrivers", "marking tape", "flashlight"], "materiais": ["bulb in the exact type", "spare socket"], "passo_a_passo": ["Switch hazards on and check all four turn bulbs light.", "Test left and right turns and compare flash speed.", "Replace the blown bulb with the right type and retest.", "All light but none flash: suspect relay or switch."], "conferir": ["Turns and hazards flashing at normal rhythm on both sides."], "cuidado_seguranca": "Check LED and auxiliary light legality in your area.", "erro_comum": "Replacing the relay before checking the bulbs.", "quando_nao_mexer": "Module-driven signals with a dash error: read the code (item 60)."}, {"id": "E035", "capitulo": 4, "capitulo_titulo": "Exterior and interior lighting", "titulo": "Dim headlight: measure voltage drop and ground", "nivel": 3, "dificuldade": "★★★", "nivel_rotulo": "★★★ Intermediate", "tempo_min": 40, "sintoma_ou_objetivo": "Find why the headlight gets 10 V instead of 12.6 V.", "como_funciona": "A dim headlight is rarely a tired bulb: it is voltage lost in a heated connector, thin wire or corroded ground. Measuring at the connector with the light on shows the truth in seconds.", "esquema": "[Battery +]—[Fuse]—[Switch]—[Bulb]—[Ground]", "ferramentas": ["flashlight", "fuse puller", "clean gloves"], "materiais": ["headlight connector", "sealing tape"], "passo_a_passo": ["Headlights on, measure voltage right at the bulb terminals.", "Compare with battery post voltage at the same moment.", "Big difference: measure drop on the positive, then on the ground.", "Clean or replace the guilty stretch and measure again."], "conferir": ["Headlight receiving near battery voltage, equal brightness both sides."], "cuidado_seguranca": "Do not touch the new bulb's glass with your fingers.", "erro_comum": "Fitting a stronger bulb to compensate for bad wire and connector.", "quando_nao_mexer": "Melted connector: replace connector and wire section, not just the bulb."}]};
+const I18N = {"pt": {"titulo": "Manual de Elétrica Automotiva", "marca": "Família Feliz", "sub": "90 itens passo a passo — bateria, fusíveis e relés, iluminação, partida e carga, sensores, acessórios dimensionados e diagnóstico por medição.", "buscar": "Buscar por sintoma: farol fraco, não pega, fuga…", "todos_cap": "Todos os capítulos", "todos_nivel": "Todos os níveis", "ebook": "Ebook", "app": "App", "combo": "Ebook + App (combo)", "de": "de", "garantia": "Garantia incondicional de 7 dias", "calc": "Calculadoras", "seguranca": "Guia de segurança", "catalogo": "Catálogo — 90 itens", "sintoma": "Sintoma ou objetivo", "como": "Como funciona", "esquema": "Esquema", "ferramentas": "Ferramentas", "materiais": "Materiais", "passos": "Passo a passo (marque o progresso)", "conferir": "Conferir — teste final", "erro": "Erro comum", "cuidado": "Segurança", "quando": "Quando parar e chamar o eletricista", "fechar": "Fechar", "min": "min", "cap": "Capítulo", "nivel": "Nível", "tempo": "Tempo estimado", "seg_texto": "Negativo sai primeiro e volta por último. Fusível nunca se aumenta. Conector amarelo é airbag e cabo laranja é alta tensão: não toque. Em sensor e ECU, só multímetro; nunca alimente fio de sinal com 12 V. Ventoinha pode ligar sozinha com motor quente. Fumaça, fio derretendo ou cheiro forte: desconecte o negativo e pare.", "amostra": "Amostra grátis", "completo": "O que tem no livro completo", "comprar": "Comprar o completo", "bloqueada": "Disponível somente no ebook completo", "finalizando": "Checkout sendo finalizado — volte em breve.", "precos_completo": "Preços do completo", "itens_gratis": "3 itens completos grátis, um por nível inicial"}, "es": {"titulo": "Manual de Electricidad Automotriz", "marca": "FAMILIA FELIZ", "sub": "90 ítems paso a paso — batería, fusibles y relés, iluminación, arranque y carga, sensores, accesorios dimensionados y diagnóstico por medición.", "buscar": "Buscar por síntoma: faro débil, no arranca, fuga…", "todos_cap": "Todos los capítulos", "todos_nivel": "Todos los niveles", "ebook": "Ebook", "app": "App", "combo": "Ebook + App (combo)", "de": "antes", "garantia": "Garantía incondicional de 7 días", "calc": "Calculadoras", "seguranca": "Guía de seguridad", "catalogo": "Catálogo — 90 ítems", "sintoma": "Síntoma u objetivo", "como": "Cómo funciona", "esquema": "Esquema", "ferramentas": "Herramientas", "materiais": "Materiales", "passos": "Paso a paso (marca el progreso)", "conferir": "Comprobar — prueba final", "erro": "Error común", "cuidado": "Seguridad", "quando": "Cuándo detenerse y llamar al electricista", "fechar": "Cerrar", "min": "min", "cap": "Capítulo", "nivel": "Nivel", "tempo": "Tiempo estimado", "seg_texto": "El negativo sale primero y vuelve último. El fusible nunca se aumenta. Conector amarillo es airbag y cable naranja es alta tensión: no toques. En sensor y ECU, solo multímetro; nunca alimentes la señal con 12 V. El ventilador puede encender solo en caliente. Humo, cable fundiéndose u olor fuerte: desconecta el negativo y detente.", "amostra": "Muestra gratis", "completo": "Qué trae el libro completo", "comprar": "Comprar el completo", "bloqueada": "Disponible solo en el ebook completo", "finalizando": "Checkout en finalización — vuelve pronto.", "precos_completo": "Precios del completo", "itens_gratis": "3 ítems completos gratis, uno por nivel inicial"}, "en": {"titulo": "Automotive Electrical Manual", "marca": "Família Feliz", "sub": "90 step-by-step items — battery, fuses and relays, lighting, starting and charging, sensors, sized accessories and diagnosis by measurement.", "buscar": "Search by symptom: dim headlight, no crank, drain…", "todos_cap": "All chapters", "todos_nivel": "All levels", "ebook": "Ebook", "app": "App", "combo": "Ebook + App (bundle)", "de": "was", "garantia": "Unconditional 7-day guarantee", "calc": "Calculators", "seguranca": "Safety guide", "catalogo": "Catalog — 90 items", "sintoma": "Symptom or goal", "como": "How it works", "esquema": "Diagram", "ferramentas": "Tools", "materiais": "Materials", "passos": "Step by step (tick your progress)", "conferir": "Check — final test", "erro": "Common mistake", "cuidado": "Safety", "quando": "When to stop and call the electrician", "fechar": "Close", "min": "min", "cap": "Chapter", "nivel": "Level", "tempo": "Estimated time", "seg_texto": "Negative off first and back last. Never upsize a fuse. Yellow connector is airbag and orange cable is high voltage: do not touch. On sensors and ECU, meter only; never feed a signal wire 12 V. The fan can start by itself when hot. Smoke, melting wire or strong smell: disconnect the negative and stop.", "amostra": "Free sample", "completo": "What is in the full book", "comprar": "Buy the full version", "bloqueada": "Available only in the full ebook", "finalizando": "Checkout being finalized — check back soon.", "precos_completo": "Full version prices", "itens_gratis": "3 full items free, one per starting level"}};
+const PRECOS = {"pt": ["R$ 42,90", "R$ 28,90", "R$ 57,90", "R$ 71,80"], "es": ["US$ 19.90", "US$ 12.90", "US$ 24.90", "US$ 32.80"], "en": ["US$ 19.90", "US$ 12.90", "US$ 24.90", "US$ 32.80"]};
+const CAPS_AMOSTRA = ["Fundamentals and safety", "Battery, cables and grounding", "Fuses, relays and the circuit path", "Exterior and interior lighting", "Starting and charging", "Ignition, injection and sensors", "Comfort and body electrics", "Accessories and new installs", "Advanced diagnosis and upkeep"];
+let LANG = "en";
+
+// ---- calculadoras (funcoes puras, testadas) ----
+const FIOS=[[0.5,20,6],[0.75,18,9],[1,17,12],[1.5,15,16],[2.5,13,22],[4,11,30],[6,9,40],[10,7,55],[16,5,75],[25,3,100],[35,1,125],[50,0,160]];
+const FUSIVEIS=[3,5,7.5,10,15,20,25,30,40,50,60];
+function num(v){ if(v===null||v===undefined||v==="") return null; const n=parseFloat(String(v).replace(",",".")); return isNaN(n)?null:n; }
+function calcOhm(V,I,R,P){
+  const dados=[V,I,R,P].filter(x=>x!==null&&x>0).length;
+  if(dados<2) return {erro:"2valores"};
+  if(V!==null&&I!==null){ R=V/I; P=V*I; }
+  else if(V!==null&&R!==null){ I=V/R; P=V*I; }
+  else if(V!==null&&P!==null){ I=P/V; R=V/I; }
+  else if(I!==null&&R!==null){ V=I*R; P=V*I; }
+  else if(I!==null&&P!==null){ V=P/I; R=V/I; }
+  else if(R!==null&&P!==null){ I=Math.sqrt(P/R); V=I*R; }
+  return {V:V,I:I,R:R,P:P};
+}
+function calcBitola(corrente,potencia,tensao,idaM,quedaPct,material){
+  let I=corrente; if(I===null&&potencia!==null) I=potencia/tensao;
+  if(I===null||idaM===null) return {erro:"dados"};
+  const rho=material==="aluminio"?0.028:0.0175;
+  const quedaMax=tensao*quedaPct/100;
+  const secaoQueda=rho*(2*idaM)*I/quedaMax;
+  let esc=null;
+  for(const f of FIOS){ if(f[0]>=secaoQueda&&f[2]>=I){ esc=f; break; } }
+  if(!esc) return {erro:"acima",I:I,secaoQueda:secaoQueda};
+  const quedaReal=rho*(2*idaM)*I/esc[0];
+  return {I:I,mm2:esc[0],awg:esc[1],ref:esc[2],queda:quedaReal,quedaPct:quedaReal/tensao*100,secaoQueda:secaoQueda};
+}
+function calcQueda(corrente,comprimento,total,mm2,material,tensao){
+  if(corrente===null||comprimento===null||!mm2) return {erro:"dados"};
+  const rho=material==="aluminio"?0.028:0.0175;
+  const L=total?comprimento:2*comprimento;
+  const dv=rho*L/mm2*corrente;
+  const pct=dv/tensao*100;
+  return {dv:dv,pct:pct,sobra:tensao-dv,veredito:pct<=3?"ok":(pct<=5?"aceitavel":"corrigir")};
+}
+function calcFusivel(corrente,potencia,tensao,mm2){
+  let I=corrente; if(I===null&&potencia!==null) I=potencia/tensao;
+  if(I===null) return {erro:"dados"};
+  const alvo=I*1.25;
+  let fus=null; for(const f of FUSIVEIS){ if(f>=alvo){ fus=f; break; } }
+  if(fus===null) return {erro:"acima",I:I,alvo:alvo};
+  let ref=null; if(mm2){ const f=FIOS.find(x=>x[0]===mm2); if(f) ref=f[2]; }
+  if(ref!==null&&fus>ref) return {bloqueado:true,I:I,alvo:alvo,fusivel:fus,ref:ref,mm2:mm2};
+  return {I:I,alvo:alvo,fusivel:fus,ref:ref};
+}
+// ---- fim calculadoras ----
+
+const $ = id => document.getElementById(id);
+function t(){ return I18N[LANG]; }
+function fmt(n,d){ if(n===null||n===undefined||isNaN(n)) return "—";
+  const s=Number(n).toFixed(d===undefined?2:d);
+  return LANG==="en"?s:s.replace(".",","); }
+function capsDe(){ const m={}; DADOS[LANG].forEach(r=>m[r.capitulo]=r.capitulo_titulo); return m; }
+function montarFiltros(){
+  const caps=capsDe();
+  $("fcap").innerHTML='<option value="">'+t().todos_cap+'</option>'+
+    Object.keys(caps).map(k=>'<option value="'+k+'">'+t().cap+" "+k+" — "+caps[k]+"</option>").join("");
+  $("fnivel").innerHTML='<option value="">'+t().todos_nivel+'</option>'+
+    [1,2,3,4,5].map(n=>'<option value="'+n+'">'+"★".repeat(n)+"</option>").join("");
+}
+function grade(){
+  const q=($("busca").value||"").toLowerCase(), fc=$("fcap").value, fn=$("fnivel").value;
+  const lista=DADOS[LANG].filter(r=>
+    (!fc||r.capitulo==fc)&&(!fn||r.nivel==fn)&&
+    (!q||(r.titulo+" "+r.sintoma_ou_objetivo+" "+r.capitulo_titulo).toLowerCase().includes(q)));
+  $("grade").innerHTML=lista.map(r=>
+    '<div class="card" onclick="detalhe(\''+r.id+'\')"><img src="assets/img/'+r.id+'.jpg" alt="">'+
+    "<div><div class='meta'>"+r.id+" • "+r.nivel_rotulo+" • ~"+r.tempo_min+" "+t().min+"</div>"+
+    "<b>"+r.titulo+"</b><div class='meta'>"+r.capitulo_titulo+"</div></div></div>").join("");
+}
+function detalhe(id){
+  const r=DADOS[LANG].find(x=>x.id===id); if(!r) return;
+  const salvo=JSON.parse(localStorage.getItem("prog-"+id)||"[]");
+  $("detalhe").style.display="block";
+  $("detalhe").innerHTML=
+   "<button onclick=\"document.getElementById('detalhe').style.display='none'\">"+t().fechar+"</button>"+
+   "<h2>"+r.titulo+"</h2><div class='meta'>"+r.id+" • "+r.nivel_rotulo+" • "+t().cap+" "+r.capitulo+
+   " — "+r.capitulo_titulo+" • "+t().tempo+": ~"+r.tempo_min+" "+t().min+"</div>"+
+   '<img class="foto" src="assets/img/'+r.id+'.jpg" alt="" onclick="abrirZoom(this.src)">'+
+   caixa(t().sintoma,r.sintoma_ou_objetivo)+caixa(t().como,r.como_funciona)+
+   caixa(t().esquema,r.esquema)+caixa(t().ferramentas,r.ferramentas.join(" • "))+
+   caixa(t().materiais,r.materiais.join(" • "))+
+   "<div class='rot'>"+t().passos+"</div>"+
+   r.passo_a_passo.map((p,i)=>'<label style="display:block;margin:6px 0"><input type="checkbox" '+
+     (salvo.includes(i)?"checked":"")+' onchange="marcar(\''+id+"',"+i+',this.checked)"> '+(i+1)+". "+p+"</label>").join("")+
+   caixa(t().conferir,r.conferir.join(" "))+caixa(t().erro,r.erro_comum)+
+   '<div class="caixa seg"><span class="rot">'+t().cuidado+":</span> "+r.cuidado_seguranca+"</div>"+
+   caixa(t().quando,r.quando_nao_mexer);
+  $("detalhe").scrollIntoView({behavior:"smooth"});
+}
+function caixa(rot,texto){ return '<div class="caixa"><span class="rot">'+rot+":</span> "+texto+"</div>"; }
+function marcar(id,i,on){
+  let s=JSON.parse(localStorage.getItem("prog-"+id)||"[]");
+  s=on?[...new Set([...s,i])]:s.filter(x=>x!==i);
+  localStorage.setItem("prog-"+id,JSON.stringify(s));
+}
+// lightbox com zoom por pinca
+let escala=1,ultimaDist=0;
+function abrirZoom(src){ $("lbimg").src=src; escala=1; aplicarZoom(); $("lightbox").style.display="block"; }
+function aplicarZoom(){ $("lbimg").style.transform="translate(-50%,-50%) scale("+escala+")"; }
+$("lbfechar").onclick=()=>$("lightbox").style.display="none";
+$("lightbox").addEventListener("click",e=>{ if(e.target.id==="lightbox") $("lightbox").style.display="none"; });
+$("lightbox").addEventListener("touchmove",e=>{
+  if(e.touches.length===2){ e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(ultimaDist) escala=Math.min(4,Math.max(1,escala*d/ultimaDist));
+    ultimaDist=d; aplicarZoom();
+  }},{passive:false});
+$("lightbox").addEventListener("touchend",()=>ultimaDist=0);
+$("lightbox").addEventListener("wheel",e=>{ e.preventDefault();
+  escala=Math.min(4,Math.max(1,escala*(e.deltaY<0?1.1:0.9))); aplicarZoom(); },{passive:false});
+
+const CALC_TXT = {
+ pt:{ohm:"1. Lei de Ohm e potência",ohmSub:"Informe dois valores: tensão (V), corrente (A), resistência (Ω), potência (W).",
+  bit:"2. Bitola do fio",bitSub:"Corrente ou potência, comprimento de ida (m), queda máxima (%) e material.",
+  queda:"3. Queda de tensão",quedaSub:"Corrente, comprimento, bitola e material. Marque se o comprimento já é ida e volta.",
+  fus:"4. Fusível certo para a carga",fusSub:"Potência ou corrente, tensão e bitola do fio (opcional, recomendado).",
+  calc:"Calcular",corrente:"Corrente (A)",potencia:"Potência (W)",tensao:"Tensão (V)",resistencia:"Resistência (Ω)",
+  ida:"Comprimento de ida (m)",quedaMax:"Queda máxima (%)",material:"Material",cobre:"Cobre",aluminio:"Alumínio",
+  comprimento:"Comprimento (m)",total:"já é ida e volta",bitola:"Bitola (mm²)",semBitola:"não informar",
+  erro2:"Informe pelo menos dois valores.",erroDados:"Preencha os campos necessários.",
+  acima:"Acima da tabela: divida a carga ou chame um profissional.",
+  bloqueado:"Bloqueado: o fusível calculado passa da referência do fio. Suba a bitola.",
+  ok:"OK — dentro dos 3%.",aceitavel:"Aceitável só para carga não crítica (3–5%).",corrigir:"Corrigir: suba a bitola ou encurte o caminho.",
+  segCalc:"Segurança: fusível perto da bateria; nunca aumente o fusível de um circuito original."},
+ es:{ohm:"1. Ley de Ohm y potencia",ohmSub:"Ingresa dos valores: voltaje (V), corriente (A), resistencia (Ω), potencia (W).",
+  bit:"2. Sección del cable",bitSub:"Corriente o potencia, largo de ida (m), caída máxima (%) y material.",
+  queda:"3. Caída de voltaje",quedaSub:"Corriente, largo, sección y material. Marca si el largo ya es ida y vuelta.",
+  fus:"4. Fusible correcto para la carga",fusSub:"Potencia o corriente, voltaje y sección del cable (opcional, recomendado).",
+  calc:"Calcular",corrente:"Corriente (A)",potencia:"Potencia (W)",tensao:"Voltaje (V)",resistencia:"Resistencia (Ω)",
+  ida:"Largo de ida (m)",quedaMax:"Caída máxima (%)",material:"Material",cobre:"Cobre",aluminio:"Aluminio",
+  comprimento:"Largo (m)",total:"ya es ida y vuelta",bitola:"Sección (mm²)",semBitola:"no informar",
+  erro2:"Ingresa al menos dos valores.",erroDados:"Completa los campos necesarios.",
+  acima:"Sobre la tabla: divide la carga o llama a un profesional.",
+  bloqueado:"Bloqueado: el fusible calculado supera la referencia del cable. Sube la sección.",
+  ok:"OK — dentro del 3%.",aceitavel:"Aceptable solo para carga no crítica (3–5%).",corrigir:"Corregir: sube la sección o acorta el camino.",
+  segCalc:"Seguridad: fusible cerca de la batería; nunca aumentes el fusible de un circuito original."},
+ en:{ohm:"1. Ohm's Law and power",ohmSub:"Enter two values: voltage (V), current (A), resistance (Ω), power (W).",
+  bit:"2. Wire size",bitSub:"Current or power, one-way length (m), maximum drop (%) and material.",
+  queda:"3. Voltage drop",quedaSub:"Current, length, wire size and material. Tick if length is already round trip.",
+  fus:"4. The right fuse for the load",fusSub:"Power or current, voltage and wire size (optional, recommended).",
+  calc:"Calculate",corrente:"Current (A)",potencia:"Power (W)",tensao:"Voltage (V)",resistencia:"Resistance (Ω)",
+  ida:"One-way length (m)",quedaMax:"Maximum drop (%)",material:"Material",cobre:"Copper",aluminio:"Aluminum",
+  comprimento:"Length (m)",total:"already round trip",bitola:"Wire size (mm²)",semBitola:"not provided",
+  erro2:"Enter at least two values.",erroDados:"Fill in the required fields.",
+  acima:"Above the table: split the load or call a professional.",
+  bloqueado:"Blocked: the calculated fuse exceeds the wire reference. Upsize the wire.",
+  ok:"OK — within 3%.",aceitavel:"Acceptable only for non-critical loads (3–5%).",corrigir:"Fix it: upsize the wire or shorten the run.",
+  segCalc:"Safety: fuse near the battery; never upsize a factory circuit's fuse."}
+};
+function campo(id,rot,val){ return '<label>'+rot+' <input id="'+id+'" inputmode="decimal" value="'+(val||"")+'"></label>'; }
+function selMaterial(id){ const c=CALC_TXT[LANG];
+  return '<label>'+c.material+' <select id="'+id+'"><option value="cobre">'+c.cobre+'</option><option value="aluminio">'+c.aluminio+'</option></select></label>'; }
+function selBitola(id,opcional){ const c=CALC_TXT[LANG];
+  return '<label>'+c.bitola+' <select id="'+id+'">'+(opcional?'<option value="">'+c.semBitola+'</option>':"")+
+   FIOS.map(f=>'<option value="'+f[0]+'">'+fmt(f[0],f[0]%1?2:0)+' mm² · AWG '+f[1]+' · '+f[2]+' A</option>').join("")+"</select></label>"; }
+function montarCalc(){
+  const c=CALC_TXT[LANG];
+  const lock=AMOSTRA?'<div class="aviso"><b>'+t().bloqueada+'</b><br>'+t().precos_completo+": "+
+    PRECOS[LANG][0]+" / "+PRECOS[LANG][1]+" / "+PRECOS[LANG][2]+" ("+t().de+" "+PRECOS[LANG][3]+") • "+t().garantia+
+    '<br><button onclick="comprar()">'+t().comprar+"</button></div>":"";
+  const dis=AMOSTRA?"disabled":"";
+  $("calculadoras").innerHTML=
+   '<div class="calc lock"><h3>'+c.ohm+'</h3><p class="sub">'+c.ohmSub+"</p>"+
+   campo("oV",c.tensao,"12")+campo("oI",c.corrente)+campo("oR",c.resistencia)+campo("oP",c.potencia,"55")+
+   '<button '+dis+' onclick="uiOhm()">'+c.calc+'</button><div class="resultado" id="rOhm"></div>'+lock+"</div>"+
+   '<div class="calc lock"><h3>'+c.bit+'</h3><p class="sub">'+c.bitSub+"</p>"+
+   campo("bI",c.corrente,"40")+campo("bP",c.potencia)+campo("bV",c.tensao,"12")+campo("bL",c.ida,"4")+
+   campo("bQ",c.quedaMax,"3")+selMaterial("bM")+
+   '<button '+dis+' onclick="uiBitola()">'+c.calc+'</button><div class="resultado" id="rBit"></div>'+lock+"</div>"+
+   '<div class="calc lock"><h3>'+c.queda+'</h3><p class="sub">'+c.quedaSub+"</p>"+
+   campo("qI",c.corrente,"10")+campo("qL",c.comprimento,"3")+
+   '<label><input type="checkbox" id="qT"> '+c.total+"</label>"+selBitola("qB",false)+selMaterial("qM")+
+   campo("qV",c.tensao,"12")+
+   '<button '+dis+' onclick="uiQueda()">'+c.calc+'</button><div class="resultado" id="rQueda"></div>'+lock+"</div>"+
+   '<div class="calc lock"><h3>'+c.fus+'</h3><p class="sub">'+c.fusSub+"</p>"+
+   campo("fP",c.potencia,"110")+campo("fI",c.corrente)+campo("fV",c.tensao,"12")+selBitola("fB",true)+
+   '<button '+dis+' onclick="uiFusivel()">'+c.calc+'</button><div class="resultado" id="rFus"></div>'+lock+
+   '<p class="meta">'+c.segCalc+"</p></div>";
+  if($("qB")) $("qB").value="1.5";
+}
+function comprar(){ if(typeof BUY_URL!=="undefined"&&BUY_URL){ location.href=BUY_URL; } else { alert(t().finalizando); } }
+function uiOhm(){ const c=CALC_TXT[LANG];
+  const r=calcOhm(num($("oV").value),num($("oI").value),num($("oR").value),num($("oP").value));
+  $("rOhm").textContent=r.erro?c.erro2:
+   "V = "+fmt(r.V)+" V\nI = "+fmt(r.I)+" A\nR = "+fmt(r.R)+" Ω\nP = "+fmt(r.P)+" W"; }
+function uiBitola(){ const c=CALC_TXT[LANG];
+  const r=calcBitola(num($("bI").value),num($("bP").value),num($("bV").value)||12,
+    num($("bL").value),num($("bQ").value)||3,$("bM").value);
+  $("rBit").textContent=r.erro?(r.erro==="acima"?c.acima:c.erroDados):
+   fmt(r.mm2,r.mm2%1?2:0)+" mm² · AWG "+r.awg+" · "+r.ref+" A\nI = "+fmt(r.I)+" A · ΔV = "+fmt(r.queda)+" V ("+fmt(r.quedaPct,1)+"%)"; }
+function uiQueda(){ const c=CALC_TXT[LANG];
+  const r=calcQueda(num($("qI").value),num($("qL").value),$("qT").checked,
+    parseFloat($("qB").value),$("qM").value,num($("qV").value)||12);
+  $("rQueda").textContent=r.erro?c.erroDados:
+   "ΔV = "+fmt(r.dv)+" V ("+fmt(r.pct,1)+"%) · "+fmt(r.sobra)+" V\n"+c[r.veredito]; }
+function uiFusivel(){ const c=CALC_TXT[LANG];
+  const r=calcFusivel(num($("fI").value),num($("fP").value),num($("fV").value)||12,
+    $("fB").value?parseFloat($("fB").value):null);
+  $("rFus").textContent=r.erro?(r.erro==="acima"?c.acima:c.erroDados):
+   (r.bloqueado?c.bloqueado+"\n":"")+"I = "+fmt(r.I)+" A × 1,25 = "+fmt(r.alvo,1)+" A → "+fmt(r.fusivel,1)+" A"+
+   (r.ref?" · "+fmt(r.mm2,r.mm2%1?2:0)+" mm² = "+r.ref+" A":""); }
+
+function trocarLang(l){ LANG=l; document.documentElement.lang=l;
+  $("busca").placeholder=t().buscar; montarFiltros(); grade(); montarCalc();
+  $("detalhe").style.display="none"; }
+$("busca").addEventListener("input",grade);
+$("fcap").addEventListener("change",grade);
+$("fnivel").addEventListener("change",grade);
+montarFiltros(); grade(); montarCalc();
+</script></body></html>
