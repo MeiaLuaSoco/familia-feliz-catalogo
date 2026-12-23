@@ -65,7 +65,7 @@ function lista(){
  const d=DADOS[lang],q=$('busca').value.toLowerCase(),cap=$('cap').value;
  $('grid').innerHTML=d.itens.filter(i=>(!cap||i.capitulo==cap)&&
   (i.titulo+' '+i.sintoma_ou_objetivo+' '+i.como_funciona).toLowerCase().includes(q))
-  .map(i=>'<article class="card" onclick="abrir(\''+i.id+'\')"><img src="\'+ASSETS[i.id]+\'" alt="'+i.titulo.replace(/"/g,'')+'">'+
+  .map(i=>'<article class="card" onclick="abrir(\''+i.id+'\')"><img src="'+ASSETS[i.id]+'" alt="'+i.titulo.replace(/"/g,'')+'">'+
    '<div><span class="stars">'+i.dificuldade+'</span> '+i.tempo+'<br><b>'+parseInt(i.id.slice(1))+'. '+i.titulo+'</b></div></article>').join('');
 }
 function abrir(id){
@@ -73,7 +73,7 @@ function abrir(id){
  const feitos=JSON.parse(localStorage.getItem('passos-'+id)||'[]');
  el.innerHTML='<button onclick="document.getElementById(\'detalhe\').style.display=\'none\'">'+u.fechar+'</button>'+
  '<h2>'+parseInt(id.slice(1))+'. '+i.titulo+'</h2><p class="stars">'+i.dificuldade+' '+i.nivel_rotulo+' · '+i.tempo+'</p>'+
- '<img class="hero" src="\'+ASSETS[id]+\'" alt="'+i.titulo.replace(/"/g,'')+'" onclick="zoom(this.src)">'+
+ '<img class="hero" src="'+ASSETS[id]+'" alt="'+i.titulo.replace(/"/g,'')+'" onclick="zoom(this.src)">'+
  '<p><b>'+i.sintoma_ou_objetivo+'</b></p><h3>'+u.como+'</h3><p>'+i.como_funciona+'</p>'+
  '<p><b>'+u.ferramentas+':</b> '+i.ferramentas+'<br><b>'+u.materiais+':</b> '+i.materiais+'</p>'+
  '<div class="alerta"><b>'+u.seguranca+':</b> '+i.cuidado_seguranca+'</div><h3>'+u.passos+'</h3>'+
